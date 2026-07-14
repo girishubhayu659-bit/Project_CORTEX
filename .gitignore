@@ -1,0 +1,35 @@
+# =========================
+# PROJECT CORTEX .gitignore
+# =========================
+
+# 1. Python & Backend
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+.pytest_cache/
+
+# 2. Frontend
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+
+# 3. Machine Learning & Heavy Data
+*.onnx
+*.onnx.data
+*.h5
+*.pt
+*.pth
+*.pkl
+KDDTrain+.txt
+cortex.db
+/DB/*.sqlite3
+/DB/*.db
+
+# 4. OS & IDE
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
