@@ -49,6 +49,35 @@ The project is built using a decoupled structure containing two primary modules:
 
 ---
 
+### 📸 Application Preview
+
+**1. The Command Center: Live Telemetry & Feature Matrix**
+
+<div align="center">
+  <img width="42%" alt="CORTEX Telemetry Panel" src="https://github.com/user-attachments/assets/6dffac5a-0142-4c5b-962c-50adb963148d" />
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img width="49%" alt="CORTEX Matrix Panel" src="https://github.com/user-attachments/assets/82c994ce-9c36-4c12-b6d6-14a7ffbe5890" />
+</div>
+<p align="center"><i>Live WebSocket streaming of network flows (left) alongside the 3D Feature Matrix Hologram (right).</i></p>
+<br>
+
+**2. 3D Flow Fingerprint Matrix & Edge Classification**
+
+<div align="center">
+  <img width="100%" alt="CORTEX Full Dashboard" src="https://github.com/user-attachments/assets/629a2cae-93c3-4345-98b9-d008dd26f489" />
+</div>
+<p align="center"><i>Translating raw 5-Tuple network data into mathematical image tensors for instantaneous ONNX inference.</i></p>
+<br>
+
+**3. Asynchronous Packet Capture & Red Team Diagnostics**
+
+<div align="center">
+  <img width="100%" alt="CORTEX Terminal Log" src="https://github.com/user-attachments/assets/a00f5f47-41f9-486f-9871-c234b97f0b80" />
+</div>
+<p align="center"><i>The PyShark backend safely intercepting and classifying a simulated 1,000-packet SYN Flood attack.</i></p>
+
+---
+
 ### 💡 KEY LEARNINGS & EXPERIENCE
 Building this project gave me valuable hands-on experience with:
 - **Low-Level Network Engineering:** OSI Layer protocol analysis and packet dissection.
