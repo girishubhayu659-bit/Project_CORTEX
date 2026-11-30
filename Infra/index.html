@@ -3,76 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROJECT CORTEX — Threat Intelligence Command Center</title>
+  <title>PROJECT CORTEX — Neural Threat Intelligence Command Center</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================
-       CORTEX — CSS FOUNDATION
+       PROJECT CORTEX — ACTIVE THEORY / IGLOO.INC VISUAL UPGRADE
     ========================================================= */
     :root {
       --cyan:       #00f5ff;
       --cyan-dim:   #00b8c8;
-      --cyan-glow:  rgba(0,245,255,0.18);
+      --cyan-glow:  rgba(0,245,255,0.35);
       --red:        #ff2244;
-      --red-glow:   rgba(255,34,68,0.22);
+      --red-glow:   rgba(255,34,68,0.35);
       --amber:      #ffaa00;
       --green:      #00ff88;
-      --bg:         #020508;
-      --panel-bg:   rgba(4,14,22,0.78);
-      --border:     rgba(0,245,255,0.14);
-      --border-hot: rgba(0,245,255,0.55);
-      --text-hi:    #e8f8ff;
-      --text-mid:   rgba(180,230,240,0.7);
-      --text-lo:    rgba(120,180,200,0.38);
+      --purple:     #a855f7;
+      --bg:         #020408;
+      --panel-bg:   rgba(6, 18, 30, 0.68);
+      --border:     rgba(0, 245, 255, 0.18);
+      --border-hot: rgba(0, 245, 255, 0.65);
+      --text-hi:    #f0fdfa;
+      --text-mid:   rgba(190, 235, 245, 0.85);
+      --text-lo:    rgba(120, 185, 205, 0.5);
       --font-display: 'Orbitron', monospace;
       --font-mono:    'Share Tech Mono', monospace;
       --font-ui:      'Rajdhani', sans-serif;
+      --font-title:   'Space Grotesk', sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
-      width: 100%; height: 100%;
-      overflow: hidden;
+    html {
+      scroll-behavior: smooth;
       background: var(--bg);
       color: var(--text-hi);
       font-family: var(--font-ui);
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
       cursor: none;
       user-select: none;
+      background: var(--bg);
     }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(2, 4, 8, 0.8); }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 245, 255, 0.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
 
     /* ── CUSTOM CURSOR ── */
     #cursor-dot {
       position: fixed; top: 0; left: 0; z-index: 9999;
       width: 8px; height: 8px; border-radius: 50%;
       background: var(--cyan);
-      box-shadow: 0 0 12px 4px var(--cyan), 0 0 30px 8px rgba(0,245,255,0.4);
+      box-shadow: 0 0 12px 4px var(--cyan), 0 0 30px 8px rgba(0,245,255,0.5);
       pointer-events: none;
       transform: translate(-50%,-50%);
       transition: background 0.15s, box-shadow 0.15s;
     }
     #cursor-ring {
       position: fixed; top: 0; left: 0; z-index: 9998;
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1.5px solid rgba(0,245,255,0.55);
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1.5px solid rgba(0,245,255,0.6);
       pointer-events: none;
       transform: translate(-50%,-50%);
+      transition: border-color 0.2s, width 0.2s, height 0.2s;
     }
     body.threat-active #cursor-dot {
       background: var(--red);
-      box-shadow: 0 0 14px 5px var(--red), 0 0 40px 12px var(--red-glow);
+      box-shadow: 0 0 16px 6px var(--red), 0 0 45px 15px var(--red-glow);
     }
     body.threat-active #cursor-ring {
-      border-color: rgba(255,34,68,0.55);
+      border-color: rgba(255,34,68,0.7);
     }
 
     /* ── BOOT OVERLAY ── */
     #boot {
       position: fixed; inset: 0; z-index: 8000;
-      background: #000;
+      background: #010306;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
       gap: 24px;
@@ -82,38 +97,40 @@
       font-size: clamp(48px,8vw,96px);
       font-weight: 900;
       color: var(--cyan);
-      letter-spacing: 0.25em;
-      text-shadow: 0 0 40px var(--cyan), 0 0 80px rgba(0,245,255,0.4);
+      letter-spacing: 0.3em;
+      text-shadow: 0 0 40px var(--cyan), 0 0 90px rgba(0,245,255,0.5);
     }
     #boot-sub {
       font-family: var(--font-mono);
       font-size: 13px;
       color: var(--text-mid);
-      letter-spacing: 0.18em;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
     }
     #boot-bar-wrap {
-      width: 320px; height: 2px;
-      background: rgba(0,245,255,0.1);
-      border-radius: 2px;
+      width: 360px; height: 3px;
+      background: rgba(0,245,255,0.12);
+      border-radius: 3px;
       overflow: hidden;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.8);
     }
     #boot-bar {
       height: 100%; width: 0;
-      background: var(--cyan);
-      box-shadow: 0 0 12px 2px var(--cyan);
-      border-radius: 2px;
+      background: linear-gradient(90deg, var(--cyan-dim), var(--cyan));
+      box-shadow: 0 0 16px 3px var(--cyan);
+      border-radius: 3px;
       transition: width 0.1s linear;
     }
     #boot-log {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: rgba(0,245,255,0.45);
+      color: rgba(0,245,255,0.6);
       text-align: center;
-      min-height: 16px;
-      letter-spacing: 0.08em;
+      min-height: 18px;
+      letter-spacing: 0.1em;
     }
 
-    /* ── SCANLINE + VIGNETTE overlays ── */
+    /* ── SCANLINE + VIGNETTE Overlays ── */
     #scanlines {
       position: fixed; inset: 0; z-index: 200;
       pointer-events: none;
@@ -121,13 +138,13 @@
         0deg,
         transparent,
         transparent 2px,
-        rgba(0,0,0,0.06) 2px,
-        rgba(0,0,0,0.06) 4px
+        rgba(0,0,0,0.08) 2px,
+        rgba(0,0,0,0.08) 4px
       );
     }
     #vignette {
       position: fixed; inset: 0; z-index: 201; pointer-events: none;
-      background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 40%, rgba(0,0,0,0.72) 100%);
+      background: radial-gradient(ellipse 85% 85% at 50% 50%, transparent 45%, rgba(1,4,8,0.85) 100%);
     }
 
     /* ── THREE.JS CANVAS ── */
@@ -135,38 +152,31 @@
       position: fixed; inset: 0; z-index: 0;
       opacity: 0;
       transition: opacity 1.6s ease;
+      pointer-events: none;
     }
     #three-canvas.visible { opacity: 1; }
 
-    /* ── MAIN HUD LAYOUT ── */
-    #hud {
-      position: fixed; inset: 0; z-index: 100;
-      display: grid;
-      grid-template-columns: 280px 1fr 300px;
-      grid-template-rows: 60px 1fr 200px;
-      gap: 8px;
-      padding: 8px;
-      opacity: 0;
-      transition: opacity 1s ease 0.4s;
-    }
-    #hud.visible { opacity: 1; }
-
-    /* ── TOP BAR ── */
+    /* ── TOP NAV BAR ── */
     #topbar {
-      grid-column: 1 / -1;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: 64px;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 16px;
+      padding: 0 32px;
+      background: rgba(2, 6, 12, 0.75);
       border-bottom: 1px solid var(--border);
-      background: rgba(2,8,14,0.6);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    #topbar-brand {
+      display: flex; align-items: center; gap: 16px;
     }
     #topbar-title {
       font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 18px; font-weight: 900;
       color: var(--cyan);
-      letter-spacing: 0.3em;
-      text-shadow: 0 0 16px var(--cyan);
+      letter-spacing: 0.35em;
+      text-shadow: 0 0 20px var(--cyan);
+      text-decoration: none;
     }
     #topbar-title.glitch { animation: glitch-text 0.4s steps(2) forwards; }
     @keyframes glitch-text {
@@ -177,152 +187,332 @@
       80%  { clip-path: inset(0); transform: translateX(1px); }
       100% { clip-path: inset(0); transform: translateX(0); }
     }
+    .topbar-nav {
+      display: flex; gap: 18px; align-items: center;
+    }
+    .topbar-nav a {
+      font-family: var(--font-mono); font-size: 11px;
+      color: var(--text-mid); text-decoration: none;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.3s, text-shadow 0.3s;
+      padding: 5px 10px; border-radius: 4px;
+      border: 1px solid transparent;
+    }
+    .topbar-nav a:hover, .topbar-nav a.active {
+      color: var(--cyan);
+      border-color: rgba(0,245,255,0.3);
+      background: rgba(0,245,255,0.06);
+      text-shadow: 0 0 10px var(--cyan);
+    }
     #topbar-meta {
-      display: flex; gap: 28px; align-items: center;
+      display: flex; gap: 20px; align-items: center;
       font-family: var(--font-mono); font-size: 11px;
       color: var(--text-mid);
     }
     .meta-item { display: flex; gap: 8px; align-items: center; }
     .meta-dot {
-      width: 6px; height: 6px; border-radius: 50%;
+      width: 7px; height: 7px; border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 8px var(--green);
+      box-shadow: 0 0 10px var(--green);
       animation: pulse-dot 2s ease-in-out infinite;
     }
     @keyframes pulse-dot {
-      0%,100% { opacity: 1; } 50% { opacity: 0.3; }
+      0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); }
     }
-    #clock { font-family: var(--font-mono); font-size: 13px; color: var(--cyan); }
+    #clock { font-family: var(--font-mono); font-size: 13px; color: var(--cyan); font-weight: bold; }
 
-    /* ── GLASS PANEL base ── */
+    /* ── SCROLL CONTENT WRAPPER ── */
+    #scroll-container {
+      position: relative; z-index: 100;
+      padding-top: 64px;
+      width: 100%;
+    }
+
+    .scroll-section {
+      min-height: 100vh;
+      width: 100%;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 60px 48px;
+      position: relative;
+    }
+
+    /* ── GLASS PANEL BASE ── */
     .glass {
       background: var(--panel-bg);
       border: 1px solid var(--border);
-      border-radius: 4px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      border-radius: 8px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       overflow: hidden;
       position: relative;
-      transition: border-color 0.3s;
+      transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s var(--ease-out-expo);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.5);
     }
     .glass::before {
       content: '';
       position: absolute; top: 0; left: 0; right: 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--cyan-dim), transparent);
-      opacity: 0.5;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0.6;
     }
-    .glass:hover { border-color: var(--border-hot); }
+    .glass:hover {
+      border-color: var(--border-hot);
+      box-shadow: 0 20px 60px rgba(0,245,255,0.12), inset 0 0 20px rgba(0,245,255,0.03);
+    }
 
     .panel-header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px 8px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border);
+      background: rgba(0, 245, 255, 0.03);
     }
     .panel-title {
       font-family: var(--font-display);
-      font-size: 9px; font-weight: 700;
-      letter-spacing: 0.25em; color: var(--cyan-dim);
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.25em; color: var(--cyan);
       text-transform: uppercase;
+      display: flex; align-items: center; gap: 8px;
     }
     .panel-badge {
       font-family: var(--font-mono); font-size: 10px;
       color: var(--text-lo);
       border: 1px solid var(--border);
-      padding: 1px 6px; border-radius: 2px;
+      padding: 2px 8px; border-radius: 4px;
+      background: rgba(0,0,0,0.3);
     }
 
-    /* ── LEFT COLUMN ── */
-    #panel-left {
-      grid-column: 1; grid-row: 2 / 4;
-      display: flex; flex-direction: column; gap: 8px;
+    /* ── HERO SECTION & LARGE PARTICLE TEXT SPACER ── */
+    #sec-hero {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      gap: 20px;
     }
-    #panel-status { flex: 0 0 auto; }
-    #panel-feed { flex: 1; min-height: 0; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 18px; border-radius: 30px;
+      border: 1px solid var(--border);
+      background: rgba(0, 245, 255, 0.05);
+      backdrop-filter: blur(10px);
+      font-family: var(--font-mono); font-size: 12px;
+      color: var(--cyan); letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .particle-text-placeholder {
+      height: 220px; width: 100%; max-width: 1400px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .hero-title-sr {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+    }
 
-    /* STATUS */
+    /* ── CLEAN RADIUS WORD GLOW (NO DUPLICATES, NO BACKGROUND BOX) ── */
+    .hero-subtitle {
+      max-width: 840px;
+      line-height: 1.6;
+      font-family: var(--font-title);
+      font-size: clamp(16px, 1.8vw, 22px);
+      color: rgba(180, 225, 240, 0.45);
+      font-weight: 400;
+      margin: 0 auto;
+    }
+    .glow-word {
+      display: inline-block;
+      transition: color 0.15s ease, text-shadow 0.15s ease;
+      white-space: pre-wrap;
+    }
+
+    .hero-actions {
+      display: flex; gap: 20px; align-items: center; margin-top: 8px;
+    }
+    .btn-cyber {
+      position: relative;
+      padding: 14px 36px;
+      font-family: var(--font-display); font-size: 12px;
+      font-weight: 700; letter-spacing: 0.2em;
+      color: var(--bg); text-transform: uppercase;
+      background: var(--cyan);
+      border: none; border-radius: 4px;
+      cursor: pointer;
+      box-shadow: 0 0 25px var(--cyan-glow);
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+    .btn-cyber:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px var(--cyan), 0 0 80px var(--cyan-glow);
+      background: #33f8ff;
+    }
+    .btn-outline {
+      padding: 14px 36px;
+      font-family: var(--font-display); font-size: 12px;
+      font-weight: 700; letter-spacing: 0.2em;
+      color: var(--cyan); text-transform: uppercase;
+      background: rgba(0,245,255,0.05);
+      border: 1px solid var(--border); border-radius: 4px;
+      cursor: pointer; backdrop-filter: blur(10px);
+      transition: transform 0.3s, border-color 0.3s, background 0.3s;
+    }
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      background: rgba(0,245,255,0.15);
+    }
+    .scroll-indicator {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 10px; color: var(--text-lo);
+      letter-spacing: 0.2em;
+    }
+    .scroll-arrow {
+      width: 16px; height: 24px; border: 1.5px solid var(--border);
+      border-radius: 12px; position: relative;
+    }
+    .scroll-arrow::before {
+      content: ''; position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+      width: 3px; height: 6px; background: var(--cyan); border-radius: 2px;
+      animation: scroll-ping 1.5s infinite;
+    }
+    @keyframes scroll-ping {
+      0% { top: 4px; opacity: 1; }
+      100% { top: 14px; opacity: 0; }
+    }
+
+    /* ── SECTION HEADINGS ── */
+    .section-header-block {
+      margin-bottom: 32px;
+    }
+    .sec-tag {
+      font-family: var(--font-mono); font-size: 11px;
+      color: var(--cyan); letter-spacing: 0.25em; text-transform: uppercase;
+      margin-bottom: 6px; display: block;
+    }
+    .sec-heading {
+      font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800; color: #fff; letter-spacing: 0.05em;
+    }
+
+    /* ── SECTION 2: TELEMETRY ── */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      width: 100%; max-width: 1380px; margin: 0 auto;
+    }
     .status-grid {
       display: grid; grid-template-columns: 1fr 1fr;
-      gap: 8px; padding: 12px;
+      gap: 12px; padding: 16px;
     }
     .stat-box {
       border: 1px solid var(--border);
-      padding: 10px; border-radius: 3px;
-      background: rgba(0,245,255,0.02);
-      transition: border-color 0.3s, background 0.3s;
+      padding: 16px 14px; border-radius: 6px;
+      background: rgba(0,245,255,0.03);
+      transition: border-color 0.3s, background 0.3s, transform 0.3s;
     }
     .stat-box:hover {
       border-color: var(--cyan-dim);
-      background: rgba(0,245,255,0.05);
+      background: rgba(0,245,255,0.08);
+      transform: translateY(-2px);
     }
     .stat-label {
-      font-family: var(--font-mono); font-size: 9px;
-      color: var(--text-lo); letter-spacing: 0.12em;
-      text-transform: uppercase; margin-bottom: 4px;
+      font-family: var(--font-mono); font-size: 10px;
+      color: var(--text-lo); letter-spacing: 0.15em;
+      text-transform: uppercase; margin-bottom: 6px;
     }
     .stat-value {
-      font-family: var(--font-display); font-size: 22px;
-      font-weight: 700; color: var(--cyan);
-      text-shadow: 0 0 12px rgba(0,245,255,0.5);
+      font-family: var(--font-display); font-size: 28px;
+      font-weight: 900; color: var(--cyan);
+      text-shadow: 0 0 16px rgba(0,245,255,0.6);
       line-height: 1;
     }
-    .stat-value.red { color: var(--red); text-shadow: 0 0 12px rgba(255,34,68,0.5); }
+    .stat-value.red { color: var(--red); text-shadow: 0 0 16px rgba(255,34,68,0.6); }
     .stat-sub {
-      font-family: var(--font-mono); font-size: 9px;
-      color: var(--text-lo); margin-top: 2px;
+      font-family: var(--font-mono); font-size: 10px;
+      color: var(--text-lo); margin-top: 4px;
     }
 
-    /* FEED */
     #feed-list {
-      height: 100%;
+      height: 380px;
       overflow-y: auto;
-      padding: 6px;
-      display: flex; flex-direction: column; gap: 4px;
+      padding: 10px;
+      display: flex; flex-direction: column; gap: 6px;
     }
-    #feed-list::-webkit-scrollbar { width: 3px; }
-    #feed-list::-webkit-scrollbar-track { background: transparent; }
-    #feed-list::-webkit-scrollbar-thumb { background: rgba(0,245,255,0.2); border-radius: 2px; }
-
     .feed-item {
       display: grid;
-      grid-template-columns: 70px 1fr auto;
-      gap: 6px; align-items: center;
-      padding: 7px 8px;
+      grid-template-columns: 100px 1fr auto;
+      gap: 12px; align-items: center;
+      padding: 10px 14px;
       border: 1px solid transparent;
-      border-radius: 3px;
+      border-radius: 4px;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 11px;
       background: rgba(0,245,255,0.02);
       animation: feed-in 0.3s ease forwards;
       opacity: 0;
     }
     @keyframes feed-in {
-      from { opacity: 0; transform: translateX(-12px); }
+      from { opacity: 0; transform: translateX(-16px); }
       to   { opacity: 1; transform: translateX(0); }
     }
-    .feed-item.benign { border-color: rgba(0,255,136,0.15); }
-    .feed-item.threat { border-color: rgba(255,34,68,0.3); background: rgba(255,34,68,0.04); }
-    .feed-ip { color: var(--cyan-dim); font-size: 10px; }
-    .feed-label { font-size: 10px; text-align: right; }
+    .feed-item.benign { border-color: rgba(0,255,136,0.2); }
+    .feed-item.threat { 
+      border: 1px solid #ff2244 !important; 
+      border-left: 5px solid #ff2244 !important; 
+      background: rgba(255,34,68,0.22) !important; 
+      box-shadow: 0 0 14px rgba(255,34,68,0.4) !important;
+    }
+    .feed-ip { color: var(--cyan); font-weight: bold; }
+    .feed-item.threat .feed-ip { color: #ff5566 !important; text-shadow: 0 0 8px rgba(255,85,102,0.8); }
+    .feed-label { font-size: 11px; text-align: right; }
     .feed-label.benign { color: var(--green); }
-    .feed-label.threat { color: var(--red); font-weight: bold; text-shadow: 0 0 8px var(--red); }
-    .feed-time { color: var(--text-lo); font-size: 9px; }
+    .feed-label.threat { color: #ff2244 !important; font-weight: 900 !important; text-shadow: 0 0 12px var(--red); }
+    
+    .firehose-filter {
+      background: rgba(0,245,255,0.06);
+      border: 1px solid rgba(0,245,255,0.25);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .firehose-filter:hover, .firehose-filter.active {
+      background: var(--cyan);
+      color: var(--bg);
+      box-shadow: 0 0 10px rgba(0,245,255,0.5);
+    }
+    .firehose-filter.threats-active {
+      background: var(--red) !important;
+      color: #fff !important;
+      border-color: var(--red) !important;
+      box-shadow: 0 0 14px rgba(255,34,68,0.8) !important;
+    }
+    .feed-time { color: var(--text-lo); font-size: 10px; }
 
-    /* ── CENTER COLUMN ── */
+    /* ── SECTION 3: TOPOLOGY ── */
+    .topology-container {
+      width: 100%; max-width: 1380px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr;
+      gap: 24px;
+    }
     #panel-center {
-      grid-column: 2; grid-row: 2;
+      height: 480px;
       display: flex; flex-direction: column;
     }
     #center-content {
       flex: 1; display: flex; align-items: center; justify-content: center;
       position: relative;
     }
-    /* Threat ring overlay on network map */
     #threat-ring {
       position: absolute;
       border-radius: 50%;
       border: 2px solid var(--red);
-      box-shadow: 0 0 20px var(--red), inset 0 0 20px var(--red-glow);
+      box-shadow: 0 0 25px var(--red), inset 0 0 25px var(--red-glow);
       pointer-events: none;
       opacity: 0;
       transform: translate(-50%,-50%) scale(0);
@@ -331,96 +521,146 @@
     @keyframes ring-expand {
       0%   { transform: translate(-50%,-50%) scale(0.1); opacity: 1; }
       70%  { opacity: 0.6; }
-      100% { transform: translate(-50%,-50%) scale(3); opacity: 0; }
+      100% { transform: translate(-50%,-50%) scale(3.5); opacity: 0; }
     }
 
-    /* ── RIGHT COLUMN ── */
-    #panel-right {
-      grid-column: 3; grid-row: 2 / 4;
-      display: flex; flex-direction: column; gap: 8px;
+    /* ── SECTION 4: MATRIX ── */
+    .matrix-grid {
+      display: grid; grid-template-columns: 340px 1fr;
+      gap: 24px; width: 100%; max-width: 1380px; margin: 0 auto;
     }
-    #panel-ffm { flex: 0 0 auto; }
-    #panel-alerts { flex: 1; min-height: 0; }
-
-    /* FFM CANVAS */
     #ffm-wrap {
-      display: flex; justify-content: center; padding: 12px;
+      display: flex; justify-content: center; padding: 20px;
     }
     #ffm-canvas {
-      width: 224px; height: 224px;
+      width: 240px; height: 240px;
       border: 1px solid var(--border);
-      border-radius: 2px;
+      border-radius: 4px;
       image-rendering: pixelated;
+      box-shadow: 0 0 30px rgba(0,245,255,0.15);
     }
+    #panel-bottom {
+      display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 12px; height: 100%;
+    }
+    .mini-chart-wrap { padding: 14px 18px; height: 100%; display: flex; flex-direction: column; }
+    .mini-chart-label {
+      font-family: var(--font-mono); font-size: 11px;
+      color: var(--cyan); letter-spacing: 0.15em;
+      margin-bottom: 8px; font-weight: bold;
+    }
+    canvas.sparkline { width: 100%; height: 80px; display: block; }
 
-    /* ALERTS */
+    /* ── SECTION 5: ALERTS ── */
+    .alerts-grid {
+      display: grid; grid-template-columns: 1fr 340px;
+      gap: 24px; width: 100%; max-width: 1380px; margin: 0 auto;
+    }
     #alert-list {
-      height: 100%; overflow-y: auto;
-      padding: 6px;
-      display: flex; flex-direction: column; gap: 4px;
+      height: 380px; overflow-y: auto;
+      padding: 10px;
+      display: flex; flex-direction: column; gap: 8px;
     }
-    #alert-list::-webkit-scrollbar { width: 3px; }
-    #alert-list::-webkit-scrollbar-thumb { background: rgba(255,34,68,0.25); border-radius: 2px; }
-
     .alert-item {
-      padding: 8px 10px;
-      border-left: 3px solid var(--red);
+      padding: 12px 16px;
+      border-left: 4px solid var(--red);
       background: rgba(255,34,68,0.06);
-      border-radius: 0 3px 3px 0;
+      border-radius: 0 6px 6px 0;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 11px;
       animation: feed-in 0.3s ease forwards;
       opacity: 0;
     }
-    .alert-head { color: var(--red); font-size: 10px; margin-bottom: 3px; }
-    .alert-body { color: var(--text-mid); font-size: 9px; line-height: 1.5; }
+    .alert-head { color: var(--red); font-weight: bold; font-size: 12px; margin-bottom: 4px; letter-spacing: 0.1em; }
+    .alert-body { color: var(--text-mid); font-size: 10px; line-height: 1.6; }
 
-    /* ── BOTTOM BAR ── */
-    #panel-bottom {
-      grid-column: 2; grid-row: 3;
+    .control-panel {
+      padding: 20px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .ctrl-btn {
+      width: 100%; padding: 12px;
+      font-family: var(--font-display); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      border-radius: 4px; cursor: pointer; transition: all 0.3s;
+    }
+    .ctrl-btn-red {
+      background: rgba(255,34,68,0.15); color: var(--red); border: 1px solid var(--red);
+    }
+    .ctrl-btn-red:hover {
+      background: var(--red); color: #fff; box-shadow: 0 0 20px var(--red);
+    }
+    .ctrl-btn-cyan {
+      background: rgba(0,245,255,0.1); color: var(--cyan); border: 1px solid var(--cyan);
+    }
+    .ctrl-btn-cyan:hover {
+      background: var(--cyan); color: var(--bg); box-shadow: 0 0 20px var(--cyan);
+    }
+
+    /* ── SECTION 6: GROWING KNOWLEDGE GRAPH MESH PANEL ── */
+    .kg-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      width: 100%; max-width: 1380px; margin: 0 auto;
     }
-    .mini-chart-wrap { padding: 10px 14px 8px; height: 100%; }
-    .mini-chart-label {
-      font-family: var(--font-mono); font-size: 9px;
-      color: var(--text-lo); letter-spacing: 0.1em;
-      margin-bottom: 6px;
+    #kg-canvas-container {
+      position: relative; height: 480px; width: 100%; overflow: hidden;
     }
-    canvas.sparkline { width: 100%; height: calc(100% - 30px); display: block; }
+    #kg-canvas {
+      width: 100%; height: 100%; display: block;
+      background: radial-gradient(circle at center, rgba(0, 245, 255, 0.03) 0%, transparent 70%);
+    }
+    .kg-inspector {
+      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .kg-info-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 10px; border-radius: 4px;
+      background: rgba(0,245,255,0.03); border: 1px solid rgba(0,245,255,0.1);
+      font-family: var(--font-mono); font-size: 11px;
+    }
+    .kg-info-label { color: var(--text-lo); text-transform: uppercase; }
+    .kg-info-val { color: var(--cyan); font-weight: bold; }
+    .kg-node-preview {
+      border: 1px solid var(--border); border-radius: 6px; padding: 14px;
+      background: rgba(0,0,0,0.4); margin-top: 6px;
+    }
+    .kg-node-title {
+      font-family: var(--font-display); font-size: 12px; color: var(--amber);
+      margin-bottom: 8px; letter-spacing: 0.1em;
+    }
 
     /* ── THREAT ALERT TOAST ── */
     #threat-toast {
-      position: fixed; top: 80px; left: 50%;
-      transform: translateX(-50%) translateY(-120%);
+      position: fixed; top: 84px; left: 50%;
+      transform: translateX(-50%) translateY(-140%);
       z-index: 500;
-      background: rgba(255,34,68,0.12);
-      border: 1px solid rgba(255,34,68,0.6);
-      border-radius: 4px;
-      padding: 14px 24px;
+      background: rgba(255,34,68,0.15);
+      border: 1px solid rgba(255,34,68,0.7);
+      border-radius: 6px;
+      padding: 16px 32px;
       text-align: center;
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(20px);
       transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
-      min-width: 320px;
+      min-width: 360px;
+      box-shadow: 0 0 40px rgba(255,34,68,0.3);
     }
     #threat-toast.show { transform: translateX(-50%) translateY(0); }
     #threat-toast-type {
       font-family: var(--font-display);
-      font-size: 18px; font-weight: 900;
+      font-size: 20px; font-weight: 900;
       color: var(--red);
-      text-shadow: 0 0 20px var(--red);
+      text-shadow: 0 0 24px var(--red);
       letter-spacing: 0.2em;
       margin-bottom: 4px;
     }
     #threat-toast-ip {
       font-family: var(--font-mono);
-      font-size: 12px; color: var(--text-mid);
+      font-size: 13px; color: var(--text-mid);
     }
     #threat-toast-node {
       font-family: var(--font-mono);
-      font-size: 10px; color: var(--text-lo);
-      margin-top: 2px;
+      font-size: 11px; color: var(--text-lo);
+      margin-top: 4px;
     }
 
     /* ── CORNER DECORATIONS ── */
@@ -429,10 +669,10 @@
       pointer-events: none; z-index: 202;
     }
     .corner-deco svg { width: 100%; height: 100%; }
-    #cd-tl { top: 8px; left: 8px; }
-    #cd-tr { top: 8px; right: 8px; transform: scaleX(-1); }
-    #cd-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
-    #cd-br { bottom: 8px; right: 8px; transform: scale(-1,-1); }
+    #cd-tl { top: 12px; left: 12px; }
+    #cd-tr { top: 12px; right: 12px; transform: scaleX(-1); }
+    #cd-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+    #cd-br { bottom: 12px; right: 12px; transform: scale(-1,-1); }
 
     /* ── CAMERA SHAKE ── */
     @keyframes cam-shake {
@@ -443,10 +683,14 @@
       60% { transform: translate(5px,-2px) rotate(0.4deg); }
       75% { transform: translate(-2px, 3px) rotate(-0.1deg); }
     }
-    body.shaking #hud { animation: cam-shake 0.5s ease forwards; }
+    body.shaking #scroll-container { animation: cam-shake 0.5s ease forwards; }
 
-    /* ── RESPONSIVE SCROLLBAR ── */
-    #panel-feed { overflow: hidden; display: flex; flex-direction: column; }
+    @media (max-width: 1024px) {
+      .telemetry-grid, .matrix-grid, .alerts-grid, .kg-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar-nav { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -474,9 +718,9 @@
   <!-- BOOT SCREEN -->
   <div id="boot">
     <div id="boot-logo">CORTEX</div>
-    <div id="boot-sub">THREAT INTELLIGENCE COMMAND CENTER v4.2.1</div>
+    <div id="boot-sub">NEURAL THREAT INTELLIGENCE SYSTEM v4.2.1</div>
     <div id="boot-bar-wrap"><div id="boot-bar"></div></div>
-    <div id="boot-log">INITIALIZING NEURAL SNIFFER MODULE...</div>
+    <div id="boot-log">SAMPLING HIGH-DENSITY PARTICLE TEXT GLYPHS...</div>
   </div>
 
   <!-- THREE.JS CANVAS -->
@@ -484,130 +728,280 @@
 
   <!-- THREAT TOAST -->
   <div id="threat-toast">
-    <div id="threat-toast-type">NEPTUNE ATTACK</div>
+    <div id="threat-toast-type">DOS / DDOS FLOOD DETECTED</div>
     <div id="threat-toast-ip">SRC: 192.168.1.45</div>
     <div id="threat-toast-node">NODE #042 COMPROMISED</div>
   </div>
 
-  <!-- MAIN HUD -->
-  <div id="hud">
-
-    <!-- TOP BAR -->
-    <div id="topbar">
-      <div style="display:flex;align-items:center;gap:16px;">
-        <div id="topbar-title">PROJECT CORTEX</div>
-        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-lo);letter-spacing:0.1em;">
-          ◆ AI THREAT MONITOR ◆
-        </div>
-      </div>
-      <div id="topbar-meta">
-        <div class="meta-item"><div class="meta-dot"></div><span>SNIFFER: ACTIVE</span></div>
-        <div class="meta-item"><div class="meta-dot" style="background:var(--amber);box-shadow:0 0 8px var(--amber);"></div><span>AI: INFERENCING</span></div>
-        <div class="meta-item"><div class="meta-dot" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation-delay:0.5s;"></div><span>WS: CONNECTED</span></div>
-        <div id="clock">--:--:--</div>
+  <!-- TOP BAR / NAV -->
+  <div id="topbar">
+    <div id="topbar-brand">
+      <a href="#sec-hero" id="topbar-title">PROJECT CORTEX</a>
+      <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-lo);letter-spacing:0.15em;">
+        ◆ AI THREAT COMMAND ◆
       </div>
     </div>
 
-    <!-- LEFT COLUMN -->
-    <div id="panel-left">
+    <nav class="topbar-nav">
+      <a href="#sec-hero" class="active">Overview</a>
+      <a href="#sec-telemetry">Telemetry</a>
+      <a href="#sec-topology">Topology</a>
+      <a href="#sec-hologram">Hologram</a>
+      <a href="#sec-alerts">Alerts</a>
+      <a href="#sec-knowledge">Knowledge Mesh</a>
+    </nav>
 
-      <!-- STATUS STATS -->
-      <div class="glass" id="panel-status">
-        <div class="panel-header">
-          <span class="panel-title">NETWORK TELEMETRY</span>
-          <span class="panel-badge" id="pps-badge">0 PKT/S</span>
-        </div>
-        <div class="status-grid">
-          <div class="stat-box">
-            <div class="stat-label">PACKETS</div>
-            <div class="stat-value" id="stat-packets">0</div>
-            <div class="stat-sub">INTERCEPTED</div>
+    <div id="topbar-meta">
+      <div class="meta-item"><div class="meta-dot"></div><span>SNIFFER: ACTIVE</span></div>
+      <div class="meta-item"><div class="meta-dot" style="background:var(--amber);box-shadow:0 0 8px var(--amber);"></div><span>AI: INFERENCING</span></div>
+      <div class="meta-item"><div class="meta-dot" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation-delay:0.5s;"></div><span>WS: CONNECTED</span></div>
+      <div id="clock">--:--:--</div>
+    </div>
+  </div>
+
+  <!-- MAIN SCROLLING CONTENT -->
+  <div id="scroll-container">
+
+    <!-- SECTION 1: HERO WITH 3D PARTICLE TEXT -->
+    <section class="scroll-section" id="sec-hero">
+      <div class="hero-badge">
+        <span class="meta-dot"></span> NEURAL CYBERNETIC DEFENSE
+      </div>
+      <div class="particle-text-placeholder">
+        <h1 class="hero-title-sr">PROJECT CORTEX</h1>
+      </div>
+
+      <!-- SINGLE CLEAN SUBTITLE WITH RADIUS WORD GLOW (ZERO OVERLAP BUG) -->
+      <p class="hero-subtitle" id="hero-subtitle" data-scramble>
+        Real-time neural packet sniffer & threat intelligence command engine. Visualizing cyber attack vectors through high-density interactive 3D particle text and dynamic data knowledge graphs.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-cyber" onclick="document.getElementById('sec-telemetry').scrollIntoView({behavior:'smooth'})">Explore Command Center</button>
+        <button class="btn-outline" onclick="document.getElementById('sec-alerts').scrollIntoView({behavior:'smooth'})">Active Threat Monitor</button>
+      </div>
+      <div class="scroll-indicator">
+        <span>TOUCH MOUSE TO DISPERSE PARTICLES</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TELEMETRY & LIVE FEED -->
+    <section class="scroll-section" id="sec-telemetry">
+      <div class="section-header-block">
+        <span class="sec-tag">// TELEMETRY & FIREHOSE FEED</span>
+        <h2 class="sec-heading" data-scramble>NETWORK STREAM TELEMETRY</h2>
+      </div>
+
+      <div class="telemetry-grid">
+        <!-- STATUS STATS -->
+        <div class="glass" id="panel-status">
+          <div class="panel-header">
+            <span class="panel-title">TELEMETRY STATS</span>
+            <span class="panel-badge" id="pps-badge">0 PKT/S</span>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">THREATS</div>
-            <div class="stat-value red" id="stat-threats">0</div>
-            <div class="stat-sub">DETECTED</div>
+          <div class="status-grid">
+            <div class="stat-box">
+              <div class="stat-label">PACKETS</div>
+              <div class="stat-value" id="stat-packets">0</div>
+              <div class="stat-sub">INTERCEPTED</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">THREATS</div>
+              <div class="stat-value red" id="stat-threats">0</div>
+              <div class="stat-sub">DETECTED</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">NODES</div>
+              <div class="stat-value" id="stat-nodes">320</div>
+              <div class="stat-sub">MONITORED</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">ACCURACY</div>
+              <div class="stat-value" id="stat-acc">97.3%</div>
+              <div class="stat-sub">MODEL CONF</div>
+            </div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">NODES</div>
-            <div class="stat-value" id="stat-nodes">320</div>
-            <div class="stat-sub">MONITORED</div>
+
+
+        </div>
+
+        <!-- LIVE FEED -->
+        <div class="glass" id="panel-feed">
+          <div class="panel-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span class="panel-title">LIVE PACKET FIREHOSE</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button id="btn-filter-all" class="firehose-filter active" onclick="setFirehoseFilter('all')">ALL</button>
+              <button id="btn-filter-threats" class="firehose-filter" onclick="setFirehoseFilter('threats')">🚨 THREATS ONLY (<span id="firehose-threat-count">0</span>)</button>
+              <span class="panel-badge" id="feed-count">0 ENTRIES</span>
+            </div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">ACCURACY</div>
-            <div class="stat-value" id="stat-acc">97.3%</div>
-            <div class="stat-sub">MODEL CONF</div>
+          <div id="feed-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TOPOLOGY MAP -->
+    <section class="scroll-section" id="sec-topology">
+      <div class="section-header-block">
+        <span class="sec-tag">// 3D SPATIAL GRAPH</span>
+        <h2 class="sec-heading" data-scramble>NETWORK TOPOLOGY MAP</h2>
+      </div>
+
+      <div class="topology-container">
+        <div class="glass" id="panel-center">
+          <div class="panel-header">
+            <span class="panel-title">NEURAL CLUSTER TOPOLOGY</span>
+            <span class="panel-badge" id="node-status">320 NODES / 0 HOSTILE</span>
+          </div>
+          <div id="center-content">
+            <div id="threat-ring"></div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- LIVE FEED -->
-      <div class="glass" id="panel-feed" style="flex:1;display:flex;flex-direction:column;">
-        <div class="panel-header">
-          <span class="panel-title">LIVE PACKET FEED</span>
-          <span class="panel-badge" id="feed-count">0 ENTRIES</span>
+    <!-- SECTION 4: FFM HOLOGRAM & ANALYTICS -->
+    <section class="scroll-section" id="sec-hologram">
+      <div class="section-header-block">
+        <span class="sec-tag">// HOLOGRAM & DRIFT ANALYSIS</span>
+        <h2 class="sec-heading" data-scramble>FEATURE MATRIX HOLOGRAM</h2>
+      </div>
+
+      <div class="matrix-grid">
+        <!-- FFM HOLOGRAM -->
+        <div class="glass" id="panel-ffm">
+          <div class="panel-header">
+            <span class="panel-title">FEATURE HOLOGRAM</span>
+            <span class="panel-badge">224×224</span>
+          </div>
+          <div id="ffm-wrap">
+            <canvas id="ffm-canvas" width="56" height="56"></canvas>
+          </div>
+          <div style="padding:0 18px 14px;font-family:var(--font-mono);font-size:10px;color:var(--text-lo);text-align:center;">
+            OUTER-PRODUCT THERMAL SCAN — LAST FLOW
+          </div>
         </div>
-        <div id="feed-list" style="flex:1;overflow-y:auto;"></div>
-      </div>
 
-    </div>
-
-    <!-- CENTER (NETWORK MAP) -->
-    <div class="glass" id="panel-center">
-      <div class="panel-header">
-        <span class="panel-title">NETWORK TOPOLOGY MAP</span>
-        <span class="panel-badge" id="node-status">320 NODES / 0 HOSTILE</span>
-      </div>
-      <div id="center-content">
-        <div id="threat-ring"></div>
-      </div>
-    </div>
-
-    <!-- RIGHT COLUMN -->
-    <div id="panel-right">
-
-      <!-- FFM HOLOGRAM -->
-      <div class="glass" id="panel-ffm">
-        <div class="panel-header">
-          <span class="panel-title">FEATURE MATRIX HOLOGRAM</span>
-          <span class="panel-badge">224×224</span>
-        </div>
-        <div id="ffm-wrap">
-          <canvas id="ffm-canvas" width="56" height="56"></canvas>
-        </div>
-        <div style="padding:0 12px 10px;font-family:var(--font-mono);font-size:9px;color:var(--text-lo);">
-          OUTER-PRODUCT THERMAL SCAN — LAST FLOW
+        <!-- SPARKLINE CHARTS -->
+        <div id="panel-bottom">
+          <div class="glass mini-chart-wrap">
+            <div class="mini-chart-label">▸ THREAT RATE / 60s</div>
+            <canvas class="sparkline" id="spark-threat"></canvas>
+          </div>
+          <div class="glass mini-chart-wrap">
+            <div class="mini-chart-label">▸ PACKET VOLUME STREAM</div>
+            <canvas class="sparkline" id="spark-volume"></canvas>
+          </div>
+          <div class="glass mini-chart-wrap">
+            <div class="mini-chart-label">▸ AI CONFIDENCE DRIFT</div>
+            <canvas class="sparkline" id="spark-conf"></canvas>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- ALERTS -->
-      <div class="glass" id="panel-alerts" style="flex:1;display:flex;flex-direction:column;">
-        <div class="panel-header">
-          <span class="panel-title">THREAT ALERTS</span>
-          <span class="panel-badge red" id="alert-count" style="border-color:rgba(255,34,68,0.3);color:var(--red);">0 CRITICAL</span>
+    <!-- SECTION 5: ALERTS & COMMAND OVERDRIVE -->
+    <section class="scroll-section" id="sec-alerts">
+      <div class="section-header-block">
+        <span class="sec-tag">// INCIDENT RESPONSE</span>
+        <h2 class="sec-heading" data-scramble>THREAT ALERTS & COMMAND OVERDRIVE</h2>
+      </div>
+
+      <div class="alerts-grid">
+        <!-- ALERTS -->
+        <div class="glass" id="panel-alerts">
+          <div class="panel-header">
+            <span class="panel-title">CRITICAL ALERTS</span>
+            <span class="panel-badge red" id="alert-count" style="border-color:rgba(255,34,68,0.4);color:var(--red);">0 CRITICAL</span>
+          </div>
+          <div id="alert-list"></div>
         </div>
-        <div id="alert-list" style="flex:1;overflow-y:auto;"></div>
+
+        <!-- TACTICAL SOC DEFENSE CONTROLS & REAL-TIME METRICS -->
+        <div class="glass control-panel">
+          <div class="panel-header" style="padding:0 0 10px 0;border-bottom:1px solid rgba(0,245,255,0.15);margin-bottom:12px;">
+            <span class="panel-title" style="color:var(--cyan);">DEFENSE TELEMETRY & CONTROLS</span>
+            <span class="panel-badge" id="synth-status" style="border-color:rgba(0,255,136,0.3);color:var(--green);">SHIELD ACTIVE</span>
+          </div>
+          
+          <div style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:11px;margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(0,245,255,0.03);border:1px solid rgba(0,245,255,0.1);border-radius:4px;">
+              <span style="color:var(--text-lo);">INFERENCE ENGINE</span>
+              <span style="color:var(--cyan);font-weight:bold;">MobileNetV3 (ONNX)</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(0,245,255,0.03);border:1px solid rgba(0,245,255,0.1);border-radius:4px;">
+              <span style="color:var(--text-lo);">FEATURE ENCODING</span>
+              <span style="color:var(--green);font-weight:bold;">Flow Fingerprint Matrix</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(0,245,255,0.03);border:1px solid rgba(0,245,255,0.1);border-radius:4px;">
+              <span style="color:var(--text-lo);">BENCHMARK DATASET</span>
+              <span style="color:var(--text-hi);font-weight:bold;">CSE-CIC-IDS2018 (78-D)</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(0,245,255,0.03);border:1px solid rgba(0,245,255,0.1);border-radius:4px;">
+              <span style="color:var(--text-lo);">WIRETAP INTERFACE</span>
+              <span style="color:var(--cyan);font-weight:bold;">Wi-Fi (Promiscuous)</span>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:auto;">
+            <button class="ctrl-btn ctrl-btn-cyan" id="ctrl-shake" style="flex:1;padding:10px 8px;">Trigger Sensor Pulse</button>
+            <button class="ctrl-btn ctrl-btn-cyan" onclick="document.getElementById('sec-knowledge').scrollIntoView({behavior:'smooth'})" style="flex:1;padding:10px 8px;">Knowledge Graph</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: GROWING DATA KNOWLEDGE GRAPH MESH -->
+    <section class="scroll-section" id="sec-knowledge">
+      <div class="section-header-block">
+        <span class="sec-tag">// INTELLIGENCE GRAPH MESH</span>
+        <h2 class="sec-heading" data-scramble>NEURAL DATA KNOWLEDGE GRAPH</h2>
       </div>
 
-    </div>
+      <div class="kg-grid">
+        <!-- GRAPH CANVAS PANEL -->
+        <div class="glass" id="kg-canvas-container">
+          <div class="panel-header">
+            <span class="panel-title">GROWING THREAT MESH TOPOLOGY</span>
+            <span class="panel-badge" id="kg-node-count">0 NODES / 0 EDGES</span>
+          </div>
+          <canvas id="kg-canvas"></canvas>
+        </div>
 
-    <!-- BOTTOM PANEL -->
-    <div id="panel-bottom">
-      <div class="glass mini-chart-wrap">
-        <div class="mini-chart-label">▸ THREAT RATE / 60s</div>
-        <canvas class="sparkline" id="spark-threat"></canvas>
-      </div>
-      <div class="glass mini-chart-wrap">
-        <div class="mini-chart-label">▸ PACKET VOLUME</div>
-        <canvas class="sparkline" id="spark-volume"></canvas>
-      </div>
-      <div class="glass mini-chart-wrap">
-        <div class="mini-chart-label">▸ AI CONFIDENCE DRIFT</div>
-        <canvas class="sparkline" id="spark-conf"></canvas>
-      </div>
-    </div>
+        <!-- GRAPH INSPECTOR PANEL -->
+        <div class="glass kg-inspector">
+          <div class="panel-title">GRAPH METRICS & INSPECTOR</div>
 
-  </div><!-- #hud -->
+          <div class="kg-info-row">
+            <span class="kg-info-label">Graph Entropy</span>
+            <span class="kg-info-val" id="kg-entropy">0.42 bits</span>
+          </div>
+          <div class="kg-info-row">
+            <span class="kg-info-label">Cluster Density</span>
+            <span class="kg-info-val" id="kg-density">0.68</span>
+          </div>
+          <div class="kg-info-row">
+            <span class="kg-info-label">Vector Propagation</span>
+            <span class="kg-info-val" id="kg-speed">142 ms/hop</span>
+          </div>
+
+          <div class="kg-node-preview">
+            <div class="kg-node-title" id="kg-selected-title">HOVER NODE TO INSPECT</div>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-mid);line-height:1.6;" id="kg-selected-body">
+              Target IP: --.--.--.--<br>
+              Vector: NONE<br>
+              Severity: LOW<br>
+              Connected Clusters: 0
+            </div>
+          </div>
+
+          <button class="ctrl-btn ctrl-btn-cyan" id="kg-btn-inject" style="margin-top:auto;">Inject Knowledge Vector</button>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- #scroll-container -->
 
   <!-- THREE.JS via CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
@@ -615,6 +1009,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
   <!-- APP LOGIC -->
-  <script src="app.js"></script>
+  <script src="app.js?v=6.0"></script>
 </body>
 </html>

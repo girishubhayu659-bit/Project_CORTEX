@@ -2,7 +2,7 @@
 # PROJECT CORTEX .gitignore
 # =========================
 
-# 1. Python & Backend
+# 1. Python & Virtual Environments
 __pycache__/
 *.py[cod]
 *$py.class
@@ -10,26 +10,25 @@ venv/
 env/
 .env
 .pytest_cache/
+*.log
 
-# 2. Frontend
-frontend/node_modules/
-frontend/build/
-frontend/dist/
+# 2. Database & Cache
+cortex.db
+*.sqlite3
+*.db
+KDDTrain+.txt
 
-# 3. Machine Learning & Heavy Data
-*.onnx
-*.onnx.data
+# 3. Heavy Machine Learning Artifacts
 *.h5
 *.pt
 *.pth
 *.pkl
-KDDTrain+.txt
-cortex.db
-/DB/*.sqlite3
-/DB/*.db
+# Track production ONNX model (6 MB) for ready-to-run deployment
+!ML/cortex_model.onnx
 
 # 4. OS & IDE
 .vscode/
+.idea/
 Thumbs.db
 desktop.ini
 .DS_Store
